@@ -1,4 +1,4 @@
-"""Train the trajectory-conditioned diffusion teacher."""
+
 
 from __future__ import annotations
 
