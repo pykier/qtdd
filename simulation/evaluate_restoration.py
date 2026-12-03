@@ -1,4 +1,3 @@
-"""Evaluate teacher restoration and sensitivity to endpoint conditions on synthetic test trials."""
 
 import argparse
 from pathlib import Path
