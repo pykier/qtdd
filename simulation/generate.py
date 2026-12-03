@@ -1,4 +1,4 @@
-"""Generate synthetic reaching sessions with a choice of spike observation model."""
+
 
 import argparse
 from pathlib import Path
