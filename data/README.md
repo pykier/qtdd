@@ -1,0 +1,1 @@
+The intracortical neural recordings used in this study are not currently publicly available owing to data-sharing restrictions.  Requests for the original rhesus macaque neural recordings should be directed to minbin@lglab.ac.cn.
