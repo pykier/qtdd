@@ -30,31 +30,7 @@ def calibration(data, config, trial_limit):
     )
 
 
-def prepare_session(data, folder, scores, center, config, window_length, max_windows, quality_class, rng):
-    positions = data["coo"] * config.coo_scale - center
-    degradation = DegradationConfig()
-    for split, time in zip(SPLITS, split_slices(len(positions))):
-        coo = positions[time]
-        label = data["label"][time]
-        counts = data["spikes"][:, time]
-        _, trials, _ = infer_trials(data["coo"][time], config, label)
-        for row in trials:
-            row["target_x_cm"] += row["center_x_cm"] - float(center[0])
-            row["target_y_cm"] += row["center_y_cm"] - float(center[1])
-        annotations = trial_annotations(coo, trials)
-        annotations.update(coo=coo, velocity=label * config.velocity_scale)
-        rate = counts_to_rate_hz(counts)
-        starts = np.arange(0, len(coo) - window_length + 1, window_length)
-        if len(starts) > max_windows:
-            starts = starts[np.linspace(0, len(starts) - 1, max_windows, dtype=int)]
-        signals = {"rate": rate, "counts": counts}
-        if split != "test" and quality_class == "high_quality_reference":
-            degraded = rate.copy()
-            for start in starts:
-                window = slice(start, start + window_length)
-                degraded[:, window], _ = degrade_rate(rate[:, window], rng, degradation)
-            signals["degraded_rate"] = degraded
-        save_windows(folder, split, starts, window_length, scores, signals, annotations)
+
 
 
 def main():
