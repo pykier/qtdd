@@ -1,4 +1,4 @@
-"""Prepare chronologically partitioned windows from aligned recording NPZ files."""
+
 
 from __future__ import annotations
 
