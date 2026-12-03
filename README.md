@@ -38,4 +38,4 @@ python -m framework.train_teacher --prepared-dir runs/synthetic_windows --output
 python -m simulation.evaluate_restoration
 ```
 
-The synthetic evaluation compares degraded rates, Gaussian smoothing and trajectory-conditioned restoration on held-out trials, including a condition masking control. To run the Poisson observation control, use `--observation poisson` when generating sessions and point the remaining commands at separate output directories. The default output directory for generated artifacts is `runs/`.
+The synthetic evaluation compares degraded rates, Gaussian smoothing and trajectory-conditioned restoration on trials, including a condition masking control. To run the Poisson observation control, use `--observation poisson` when generating sessions and point the remaining commands at separate output directories. The default output directory for generated artifacts is `runs/`.
