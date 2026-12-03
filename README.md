@@ -9,12 +9,20 @@ QTDD is a two-stage framework for continuous motor trajectory decoding from intr
 | `experiment/` | Decoding metrics and paired comparison with a matched no-distillation control |
 | `simulation/` | Synthetic reaching sessions, trial preparation and held-out restoration controls |
 
-Run the commands from the repository root with Python 3.10+.
+## Installation
+
+Use Python 3.10 or later. From the repository root, install the dependencies listed in `requirements.txt`:
+
 
 ```sh
 python -m pip install -r requirements.txt
 ```
-
+| Packages | Purpose |
+| --- | --- |
+| NumPy, PyTorch | Data preprocessing, simulation, model training and inference |
+| SciPy, pandas, scikit-learn | Statistical analysis, result tables and baseline evaluation |
+| Matplotlib | Experiment plots |
+| NiBabel, PyVista | Cortical surface visualization |
 ### Recordings and decoding
 
 Provide one aligned NPZ per session with binned `spikes` (channels × time), `coo` and `label` (time × 2 position and velocity), and `timestamp` (time). The defaults assume 20-ms bins and 512 channels. Set `--coo-scale` and `--velocity-scale` to the conversion factors for your recordings.
