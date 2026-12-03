@@ -1,4 +1,4 @@
-"""Prepare synthetic windows without partitioning individual trials."""
+
 
 import argparse
 from pathlib import Path
