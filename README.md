@@ -1,6 +1,6 @@
 # QTDD
 
-QTDD is a two-stage framework for continuous motor trajectory decoding from intracortical spike recordings. A trajectory-conditioned diffusion teacher learns to restore neural firing rates. A student encoder and an LSTM then use the observed neural activity and session calibration scores to decode two-dimensional position.
+QTDD is a two-stage framework for continuous motor trajectory decoding from intracortical spike recordings. A trajectory-conditioned diffusion teacher learns to restore neural firing rates. A student encoder and an LSTM then use the observed neural activity  to decode two-dimensional position.
 
 | Directory | Contents |
 | --- | --- |
